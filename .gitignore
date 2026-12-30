@@ -1,10 +1,26 @@
+# Dependências
 node_modules/
+
+# Banco de dados local
 delivery.db
 delivery.db-shm
 delivery.db-wal
 *.db-journal
+
+# Configurações privadas
 .env
 .env.*
 !.env.example
+
+# Logs
 npm-debug.log*
+logs/
+*.log
+
+# Arquivos do sistema
 .DS_Store
+Thumbs.db
+
+# Arquivos temporários
+tmp/
+temp/
