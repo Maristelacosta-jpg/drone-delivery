@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drone Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef3f9;
+      color: #17233b;
+      margin: 0;
+    }
+    header {
+      background: #102a52;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    main {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    button {
+      background: #1468dc;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .panel {
+      background: white;
+      padding: 22px;
+      margin: 18px 0;
+      border-radius: 12px;
+    }
+    input {
+      display: block;
+      width: 95%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .track {
+      background: #d9e6f5;
+      height: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .fill {
+      background: #20a77b;
+      height: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Drone Delivery</h1>
+    <p>Entregas inteligentes por drones</p>
+    <p>Simulação demonstrativa em Curitiba</p>
+  </header>
+
+  <main>
+    <nav>
+      <button onclick="show('client')">
+        Aplicativo do cliente
+      </button>
+      <button onclick="show('admin')">
+        Painel administrativo
+      </button>
+    </nav>
+
+    <section id="client">
+      <div class="panel">
+        <h2>Solicitar entrega</h2>
+        <form id="form">
+          <label>Nome do cliente
+            <input name="customer" required
+                   minlength="2" maxlength="149">
+          </label>
+          <label>Origem
+            <input name="origin" required
+                   minlength="2" maxlength="149">
+          </label>
+          <label>Destino
+            <input name="destination" required
+                   minlength="2" maxlength="149">
+          </label>
+          <button type="submit">Solicitar drone</button>
+        </form>
+        <p id="message" role="status"></p>
+      </div>
+
+      <h2>Rastreamento dos pedidos</h2>
+      <div id="tracking"></div>
+    </section>
+
+    <section id="admin" hidden>
+      <div class="panel">
+        <h2>Central de operações</h2>
+        <p>Gerenciamento de entregas simuladas.</p>
+        <button id="step">Avançar simulação +10%</button>
+        <label>
+          <input id="auto" type="checkbox"
+                 style="width:auto;display:inline">
+          Simulação automática
+        </label>
+      </div>
+
+      <div class="panel">
+        <h2>Frota de drones</h2>
+        <div id="fleet"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Pedidos</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Origem</th>
+                <th>Destino</th>
+                <th>Drone</th>
+                <th>Status</th>
+                <th>Progresso</th>
+              </tr>
+            </thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  /app.js</script>
+</body>
+</html>
